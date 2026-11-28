@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Gallo de la Suerte - Botes Activos</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 25px 15px;
+      background-color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: #333333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+
+    .contenedor {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 520px;
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    .logo-mascota {
+      max-width: 170px;
+      width: 100%;
+      height: auto;
+      margin: 0 auto 10px auto;
+      display: block;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #c8102e;
+      margin: 0 0 6px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .subtitulo {
+      font-size: 16px;
+      color: #555555;
+      margin: 0 0 22px 0;
+    }
+
+    .lista-botes {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .tarjeta-bote {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-radius: 10px;
+      border: 1px solid #eaeaea;
+      border-left: 6px solid #c8102e;
+      background-color: #fafafa;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    .juego-info .nombre {
+      font-size: 17px;
+      font-weight: 700;
+      color: #222222;
+      margin: 0 0 4px 0;
+    }
+
+    .juego-info .dias {
+      font-size: 13px;
+      color: #555555;
+      margin: 0;
+    }
+
+    .bote-bloque {
+      text-align: right;
+      margin-left: 12px;
+      white-space: nowrap;
+    }
+
+    .bote-etiqueta {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #777777;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .bote-importe {
+      font-size: 19px;
+      font-weight: 800;
+      color: #c8102e;
+    }
+
+    .euromillones { border-left-color: #1b365d; }
+    .euromillones .bote-importe { color: #1b365d; }
+
+    .primitiva { border-left-color: #008542; }
+    .primitiva .bote-importe { color: #008542; }
+
+    .bonoloto { border-left-color: #789d4a; }
+    .bonoloto .bote-importe { color: #789d4a; }
+
+    .gordo { border-left-color: #d52b1e; }
+    .gordo .bote-importe { color: #d52b1e; }
+
+    .quiniela { border-left-color: #e4002b; }
+    .quiniela .bote-importe { color: #e4002b; }
+
+    .eurodreams { border-left-color: #7a288a; }
+    .eurodreams .bote-importe { color: #7a288a; }
+
+    .seccion-admin {
+      margin-top: 28px;
+      padding: 20px 18px;
+      background-color: #f8f9fa;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      text-align: center;
+    }
+
+    .seccion-admin h2 {
+      font-size: 17px;
+      color: #c8102e;
+      margin: 0 0 12px 0;
+    }
+
+    .dato-admin {
+      font-size: 15px;
+      color: #333333;
+      margin: 6px 0;
+      line-height: 1.4;
+    }
+
+    .dato-admin strong {
+      color: #111111;
+    }
+
+    .boton-maps {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 11px 20px;
+      background-color: #c8102e;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: 8px;
+    }
+
+    .cargando {
+      color: #777;
+      font-size: 15px;
+      padding: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="contenedor">
+    <img src="gallo.png" alt="El Gallo de la Suerte" class="logo-mascota">
+
+    <h1>El Gallo de la Suerte</h1>
+    <p class="subtitulo">Botes actuales en juego</p>
+
+    <div id="contenedor-botes" class="lista-botes">
+      <div class="cargando">Actualizando importes de los botes...</div>
+    </div>
+
+    <div class="seccion-admin">
+      <h2>Más información y más suerte en nuestra administración</h2>
+      <p class="dato-admin"><strong>El Gallo De La Suerte</strong></p>
+      <p class="dato-admin"><strong>Dirección:</strong> C. Curro Malena, 3, 41740 Lebrija, Sevilla</p>
+      <a href="https://www.google.com/maps/place/El+Gallo+De+La+Suerte/@36.9191222,-6.0666386,1212m/data=!3m2!1e3!4b1!4m6!3m5!1s0xd0d93333e86e75f:0x50e08edd63bd8d34!8m2!3d36.9191179!4d-6.0640637!16s%2Fg%2F11zh1zylzb?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" class="boton-maps">
+        Cómo llegar con Google Maps
+      </a>
+    </div>
+  </div>
+
+  <script>
+    async function cargarBotes() {
+      const contenedor = document.getElementById('contenedor-botes');
+      const targetUrl = encodeURIComponent('https://administracionloteria.com');
+      const proxyUrl = `https://allorigins.win{targetUrl}`;
+
+      const juegos = [
+        { 
+          nombre: 'Euromillones', 
+          dias: 'Días de sorteo: Martes y Viernes', 
+          clase: 'euromillones', 
+          patron: /Euromillones[\s\S]{0,120}?Bote actual\s*([^\n]+)/i,
+          respaldo: '59 millones'
+        },
+        { 
+          nombre: 'La Primitiva', 
+          dias: 'Días de sorteo: Lunes, Jueves y Sábado', 
+          clase: 'primitiva', 
+          patron: /La Primitiva[\s\S]{0,120}?Bote actual\s*([^\n]+)/i,
+          respaldo: '4,9 millones'
+        },
+        { 
+          nombre: 'Bonoloto', 
+          dias: 'Días de sorteo: De Lunes a Domingo', 
+          clase: 'bonoloto', 
+          patron: /Bonoloto[\s\S]{0,120}?Bote actual\s*([^\n]+)/i,
+          respaldo: '600.000 €'
+        },
+        { 
+          nombre: 'El Gordo de la Primitiva', 
+          dias: 'Día de sorteo: Domingos', 
+          clase: 'gordo', 
+          patron: /El Gordo de la Primitiva[\s\S]{0,120}?Bote actual\s*([^\n]+)/i,
+          respaldo: '23,6 millones'
+        },
+        { 
+          nombre: 'La Quiniela', 
+          dias: 'Días de sorteo: Fines de semana (según jornada)', 
+          clase: 'quiniela', 
+          patron: /La Quiniela[\s\S]{0,120}?Bote actual\s*([^\n]+)/i,
+          respaldo: '1,1 millones'
+        },
+        { 
+          nombre: 'Eurodreams', 
+          dias: 'Días de sorteo: Lunes y Jueves', 
+          clase: 'eurodreams', 
+          patron: /Eurodreams[\s\S]{0,120}?Bote actual\s*([^\n]+)/i,
+          respaldo: '50.000 €'
+        }
+      ];
+
+      let textoCompleto = '';
+      try {
+        const respuesta = await fetch(proxyUrl);
+        if (respuesta.ok) {
+          const datos = await respuesta.json();
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(datos.contents, 'text/html');
+          textoCompleto = doc.body.innerText;
+        }
+      } catch (e) {
+        // Si falla la red, usará los valores de respaldo automáticamente
+      }
+
+      let html = '';
+      juegos.forEach(j => {
+        let importe = j.respaldo;
+        if (textoCompleto) {
+          const matchBote = textoCompleto.match(j.patron);
+          if (matchBote && matchBote) {
+            importe = matchBote.trim();
+          }
+        }
+
+        html += `
+          <div class="tarjeta-bote ${j.clase}">
+            <div class="juego-info">
+              <p class="nombre">${j.nombre}</p>
+              <p class="dias">${j.dias}</p>
+            </div>
+            <div class="bote-bloque">
+              <span class="bote-etiqueta">Último bote</span>
+              <span class="bote-importe">${importe}</span>
+            </div>
+          </div>
+        `;
+      });
+
+      contenedor.innerHTML = html;
+    }
+
+    cargarBotes();
+  </script>
+
+</body>
+</html>
