@@ -127,6 +127,11 @@
     .btn-maps:hover {
       background-color: #b00e24;
     }
+    .estado-actualizacion {
+      margin-top: 12px;
+      font-size: 0.75rem;
+      color: #999;
+    }
   </style>
 </head>
 <body>
@@ -212,7 +217,33 @@
         Cómo llegar con Google Maps
       </a>
     </div>
+
+    <p class="estado-actualizacion" id="ultima-actualizacion"></p>
   </div>
+
+  <script>
+    async function cargarBotesDesdeGitHub() {
+      try {
+        // Lee el archivo botes.json del propio repositorio evitando la caché del navegador
+        const res = await fetch('botes.json?v=' + new Date().getTime());
+        if (!res.ok) return;
+        const datos = await res.json();
+
+        if (datos.euromillones) document.getElementById('bote-euromillones').textContent = datos.euromillones;
+        if (datos.primitiva) document.getElementById('bote-primitiva').textContent = datos.primitiva;
+        if (datos.bonoloto) document.getElementById('bote-bonoloto').textContent = datos.bonoloto;
+        if (datos.gordo) document.getElementById('bote-gordo').textContent = datos.gordo;
+        if (datos.quiniela) document.getElementById('bote-quiniela').textContent = datos.quiniela;
+        if (datos.eurodreams) document.getElementById('bote-eurodreams').textContent = datos.eurodreams;
+        if (datos.actualizado) {
+          document.getElementById('ultima-actualizacion').textContent = 'Actualizado: ' + datos.actualizado;
+        }
+      } catch (e) {}
+    }
+
+    cargarBotesDesdeGitHub();
+    setInterval(cargarBotesDesdeGitHub, 900000);
+  </script>
 
 </body>
 </html>
