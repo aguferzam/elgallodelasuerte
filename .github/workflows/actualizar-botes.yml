@@ -2,9 +2,7 @@ name: Actualizar Botes Automáticamente
 
 on:
   schedule:
-    # Se ejecuta automáticamente cada hora
     - cron: '0 * * * *'
-  # Permite ejecutarlo manualmente cuando quieras desde la pestaña "Actions"
   workflow_dispatch:
 
 permissions:
@@ -22,42 +20,76 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Extraer botes de administracionloteria.com
+      - name: Extraer botes oficiales de Loterías y Apuestas del Estado
         run: |
-          python -c "
-          import urllib.request, re, json
+          python - << 'EOF'
+          import urllib.request, json, re
           from datetime import datetime
 
-          url = 'https://administracionloteria.com'
-          req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
-          html = urllib.request.urlopen(req, timeout=20).read().decode('utf-8', errors='ignore')
-          texto = re.sub(r'<[^>]+>', ' ', html)
-          texto = re.sub(r'\s+', ' ', texto)
-
-          def buscar_bote(patron, defecto):
-              m = re.search(patron + r'.{0,150}?(\d+(?:[.,]\d+)?\s*(?:millones|M€|€))', texto, re.I)
-              if m:
-                  val = m.group(1).replace('M€', ' millones').strip()
-                  return val
-              return defecto
+          headers = {
+              'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+              'Accept': 'application/json, text/html, */*'
+          }
 
           datos = {
-              'euromillones': buscar_bote('Euromillones', 'Sin bote'),
-              'primitiva': buscar_bote('La Primitiva', 'Sin bote'),
-              'bonoloto': buscar_bote('Bonoloto', 'Sin bote'),
-              'gordo': buscar_bote('El Gordo', 'Sin bote'),
-              'quiniela': buscar_bote('Quiniela', 'Sin bote'),
-              'eurodreams': buscar_bote('Eurodreams', '50.000 €'),
+              'euromillones': 'Sin bote',
+              'primitiva': 'Sin bote',
+              'bonoloto': 'Sin bote',
+              'gordo': 'Sin bote',
+              'quiniela': 'Sin bote',
+              'eurodreams': '50.000 €',
               'actualizado': datetime.now().strftime('%d/%m/%Y %H:%M')
           }
 
+          def formatear_euros(valor_num):
+              try:
+                  num = float(str(valor_num).replace(',', '.'))
+                  if num <= 0:
+                      return 'Sin bote'
+                  if num >= 1000000:
+                      millones = num / 1000000
+                      texto = f"{millones:.1f}".rstrip('0').rstrip('.').replace('.', ',')
+                      return f"{texto} millones"
+                  else:
+                      entero = int(round(num))
+                      return f"{entero:,}".replace(',', '.') + " €"
+              except:
+                  return None
+
+          # 1. Consulta directa a la API oficial de Loterías y Apuestas del Estado
+          try:
+              url_api = 'https://loteriasyapuestas.es'
+              req = urllib.request.Request(url_api, headers=headers)
+              respuesta = urllib.request.urlopen(req, timeout=20).read().decode('utf-8')
+              sorteos = json.loads(respuesta)
+
+              mapa_juegos = {
+                  'EMIL': 'euromillones',
+                  'LAPR': 'primitiva',
+                  'BONO': 'bonoloto',
+                  'ELGR': 'gordo',
+                  'LAQU': 'quiniela',
+                  'EDMS': 'eurodreams'
+              }
+
+              for s in sorteos:
+                  gid = s.get('game_id', '')
+                  if gid in mapa_juegos:
+                      clave = mapa_juegos[gid]
+                      premio = s.get('premio_bote') or s.get('bote') or 0
+                      formateado = formatear_euros(premio)
+                      if formateado and datos[clave] == 'Sin bote':
+                          datos[clave] = formateado
+          except Exception as e:
+              print("Aviso API:", e)
+
           with open('botes.json', 'w', encoding='utf-8') as f:
               json.dump(datos, f, ensure_ascii=False, indent=2)
-          "
+          EOF
 
       - name: Guardar cambios en GitHub
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           git add botes.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Actualización automática de botes" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Actualización oficial de botes" && git push)
