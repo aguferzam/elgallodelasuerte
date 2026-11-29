@@ -1,0 +1,63 @@
+name: Actualizar Botes Automáticamente
+
+on:
+  schedule:
+    # Se ejecuta automáticamente cada hora
+    - cron: '0 * * * *'
+  # Permite ejecutarlo manualmente cuando quieras desde la pestaña "Actions"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Extraer botes de administracionloteria.com
+        run: |
+          python -c "
+          import urllib.request, re, json
+          from datetime import datetime
+
+          url = 'https://administracionloteria.com'
+          req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+          html = urllib.request.urlopen(req, timeout=20).read().decode('utf-8', errors='ignore')
+          texto = re.sub(r'<[^>]+>', ' ', html)
+          texto = re.sub(r'\s+', ' ', texto)
+
+          def buscar_bote(patron, defecto):
+              m = re.search(patron + r'.{0,150}?(\d+(?:[.,]\d+)?\s*(?:millones|M€|€))', texto, re.I)
+              if m:
+                  val = m.group(1).replace('M€', ' millones').strip()
+                  return val
+              return defecto
+
+          datos = {
+              'euromillones': buscar_bote('Euromillones', 'Sin bote'),
+              'primitiva': buscar_bote('La Primitiva', 'Sin bote'),
+              'bonoloto': buscar_bote('Bonoloto', 'Sin bote'),
+              'gordo': buscar_bote('El Gordo', 'Sin bote'),
+              'quiniela': buscar_bote('Quiniela', 'Sin bote'),
+              'eurodreams': buscar_bote('Eurodreams', '50.000 €'),
+              'actualizado': datetime.now().strftime('%d/%m/%Y %H:%M')
+          }
+
+          with open('botes.json', 'w', encoding='utf-8') as f:
+              json.dump(datos, f, ensure_ascii=False, indent=2)
+          "
+
+      - name: Guardar cambios en GitHub
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add botes.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Actualización automática de botes" && git push)
