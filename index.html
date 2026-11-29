@@ -3,283 +3,273 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>El Gallo de la Suerte - Botes Activos</title>
+  <title>El Gallo de la Suerte - Próximos Botes</title>
   <style>
-    body {
+    * {
+      box-sizing: border-box;
       margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #ffffff;
+      color: #222;
       padding: 25px 15px;
-      background-color: #ffffff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      color: #333333;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 100vh;
-      box-sizing: border-box;
-    }
-
-    .contenedor {
-      background-color: #ffffff;
-      width: 100%;
-      max-width: 520px;
       text-align: center;
-      box-sizing: border-box;
     }
-
-    .logo-mascota {
+    .contenedor {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .logo {
       max-width: 170px;
-      width: 100%;
       height: auto;
-      margin: 0 auto 10px auto;
-      display: block;
+      margin-bottom: 12px;
     }
-
     h1 {
-      font-size: 28px;
-      font-weight: 800;
-      color: #c8102e;
-      margin: 0 0 6px 0;
-      text-transform: uppercase;
+      color: #d3112b;
+      font-size: 1.55rem;
+      font-weight: 900;
       letter-spacing: 0.5px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
     }
-
     .subtitulo {
-      font-size: 16px;
-      color: #555555;
-      margin: 0 0 22px 0;
+      color: #555;
+      font-size: 1.05rem;
+      margin-bottom: 22px;
     }
-
     .lista-botes {
       display: flex;
       flex-direction: column;
       gap: 12px;
+      margin-bottom: 28px;
       text-align: left;
     }
-
     .tarjeta-bote {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 18px;
-      border-radius: 10px;
-      border: 1px solid #eaeaea;
-      border-left: 6px solid #c8102e;
       background-color: #fafafa;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      border: 1px solid #ececec;
+      border-radius: 12px;
+      padding: 14px 18px;
+      border-left: 6px solid #ccc;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
     }
+    .borde-euromillones { border-left-color: #1b2845; }
+    .borde-primitiva { border-left-color: #007a3d; }
+    .borde-bonoloto { border-left-color: #6a8d39; }
+    .borde-gordo { border-left-color: #c8102e; }
+    .borde-quiniela { border-left-color: #e60000; }
+    .borde-eurodreams { border-left-color: #6a1b9a; }
 
-    .juego-info .nombre {
-      font-size: 17px;
+    .info-juego h3 {
+      font-size: 1.05rem;
       font-weight: 700;
-      color: #222222;
-      margin: 0 0 4px 0;
+      color: #111;
+      margin-bottom: 3px;
     }
-
-    .juego-info .dias {
-      font-size: 13px;
-      color: #555555;
-      margin: 0;
+    .info-juego p {
+      font-size: 0.8rem;
+      color: #666;
     }
-
-    .bote-bloque {
+    .info-bote {
       text-align: right;
-      margin-left: 12px;
-      white-space: nowrap;
     }
-
-    .bote-etiqueta {
+    .etiqueta-bote {
       display: block;
-      font-size: 11px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #888;
+      letter-spacing: 0.5px;
       text-transform: uppercase;
-      color: #777777;
-      font-weight: 600;
       margin-bottom: 2px;
     }
-
-    .bote-importe {
-      font-size: 19px;
+    .importe-bote {
+      font-size: 1.2rem;
       font-weight: 800;
-      color: #c8102e;
     }
+    .texto-euromillones { color: #1b2845; }
+    .texto-primitiva { color: #007a3d; }
+    .texto-bonoloto { color: #6a8d39; }
+    .texto-gordo { color: #c8102e; }
+    .texto-quiniela { color: #e60000; }
+    .texto-eurodreams { color: #6a1b9a; }
 
-    .euromillones { border-left-color: #1b365d; }
-    .euromillones .bote-importe { color: #1b365d; }
-
-    .primitiva { border-left-color: #008542; }
-    .primitiva .bote-importe { color: #008542; }
-
-    .bonoloto { border-left-color: #789d4a; }
-    .bonoloto .bote-importe { color: #789d4a; }
-
-    .gordo { border-left-color: #d52b1e; }
-    .gordo .bote-importe { color: #d52b1e; }
-
-    .quiniela { border-left-color: #e4002b; }
-    .quiniela .bote-importe { color: #e4002b; }
-
-    .eurodreams { border-left-color: #7a288a; }
-    .eurodreams .bote-importe { color: #7a288a; }
-
-    .seccion-admin {
-      margin-top: 28px;
-      padding: 20px 18px;
-      background-color: #f8f9fa;
-      border-radius: 10px;
-      border: 1px solid #e5e7eb;
-      text-align: center;
+    .caja-admin {
+      background-color: #f4f4f4;
+      border-radius: 14px;
+      padding: 22px 18px;
     }
-
-    .seccion-admin h2 {
-      font-size: 17px;
-      color: #c8102e;
-      margin: 0 0 12px 0;
+    .caja-admin h2 {
+      color: #d3112b;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 10px;
     }
-
-    .dato-admin {
-      font-size: 15px;
-      color: #333333;
-      margin: 6px 0;
-      line-height: 1.4;
+    .caja-admin p {
+      font-size: 0.88rem;
+      color: #222;
+      margin-bottom: 6px;
     }
-
-    .dato-admin strong {
-      color: #111111;
-    }
-
-    .boton-maps {
+    .btn-maps {
       display: inline-block;
-      margin-top: 14px;
-      padding: 11px 20px;
-      background-color: #c8102e;
+      margin-top: 12px;
+      background-color: #d3112b;
       color: #ffffff;
       text-decoration: none;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 0.9rem;
+      padding: 12px 24px;
       border-radius: 8px;
     }
-
-    .cargando {
-      color: #777;
-      font-size: 15px;
-      padding: 20px;
-      text-align: center;
+    .btn-maps:hover {
+      background-color: #b00e24;
+    }
+    .estado-actualizacion {
+      margin-top: 12px;
+      font-size: 0.75rem;
+      color: #999;
     }
   </style>
 </head>
 <body>
 
   <div class="contenedor">
-    <img src="gallo.png" alt="El Gallo de la Suerte" class="logo-mascota">
+    <img src="gallo.png" alt="El Gallo de la Suerte" class="logo">
+    <h1>EL GALLO DE LA SUERTE</h1>
+    <p class="subtitulo">Próximos botes en juego</p>
 
-    <h1>El Gallo de la Suerte</h1>
-    <p class="subtitulo">Botes actuales en juego</p>
+    <div class="lista-botes">
+      <div class="tarjeta-bote borde-euromillones">
+        <div class="info-juego">
+          <h3>Euromillones</h3>
+          <p>Días de sorteo: Martes y Viernes</p>
+        </div>
+        <div class="info-bote">
+          <span class="etiqueta-bote">PRÓXIMO BOTE</span>
+          <span class="importe-bote texto-euromillones" id="bote-euromillones">59 millones</span>
+        </div>
+      </div>
 
-    <div id="contenedor-botes" class="lista-botes">
-      <div class="cargando">Actualizando importes de los botes...</div>
+      <div class="tarjeta-bote borde-primitiva">
+        <div class="info-juego">
+          <h3>La Primitiva</h3>
+          <p>Días de sorteo: Lunes, Jueves y Sábado</p>
+        </div>
+        <div class="info-bote">
+          <span class="etiqueta-bote">PRÓXIMO BOTE</span>
+          <span class="importe-bote texto-primitiva" id="bote-primitiva">4,9 millones</span>
+        </div>
+      </div>
+
+      <div class="tarjeta-bote borde-bonoloto">
+        <div class="info-juego">
+          <h3>Bonoloto</h3>
+          <p>Días de sorteo: De Lunes a Domingo</p>
+        </div>
+        <div class="info-bote">
+          <span class="etiqueta-bote">PRÓXIMO BOTE</span>
+          <span class="importe-bote texto-bonoloto" id="bote-bonoloto">600.000 €</span>
+        </div>
+      </div>
+
+      <div class="tarjeta-bote borde-gordo">
+        <div class="info-juego">
+          <h3>El Gordo de la Primitiva</h3>
+          <p>Día de sorteo: Domingos</p>
+        </div>
+        <div class="info-bote">
+          <span class="etiqueta-bote">PRÓXIMO BOTE</span>
+          <span class="importe-bote texto-gordo" id="bote-gordo">23,6 millones</span>
+        </div>
+      </div>
+
+      <div class="tarjeta-bote borde-quiniela">
+        <div class="info-juego">
+          <h3>La Quiniela</h3>
+          <p>Días de sorteo: Fines de semana (según jornada)</p>
+        </div>
+        <div class="info-bote">
+          <span class="etiqueta-bote">PRÓXIMO BOTE</span>
+          <span class="importe-bote texto-quiniela" id="bote-quiniela">1,1 millones</span>
+        </div>
+      </div>
+
+      <div class="tarjeta-bote borde-eurodreams">
+        <div class="info-juego">
+          <h3>Eurodreams</h3>
+          <p>Días de sorteo: Lunes y Jueves</p>
+        </div>
+        <div class="info-bote">
+          <span class="etiqueta-bote">PRÓXIMO BOTE</span>
+          <span class="importe-bote texto-eurodreams" id="bote-eurodreams">50.000 €</span>
+        </div>
+      </div>
     </div>
 
-    <div class="seccion-admin">
+    <div class="caja-admin">
       <h2>Más información y más suerte en nuestra administración</h2>
-      <p class="dato-admin"><strong>El Gallo De La Suerte</strong></p>
-      <p class="dato-admin"><strong>Dirección:</strong> C. Curro Malena, 3, 41740 Lebrija, Sevilla</p>
-      <a href="https://www.google.com/maps/place/El+Gallo+De+La+Suerte/@36.9191222,-6.0666386,1212m/data=!3m2!1e3!4b1!4m6!3m5!1s0xd0d93333e86e75f:0x50e08edd63bd8d34!8m2!3d36.9191179!4d-6.0640637!16s%2Fg%2F11zh1zylzb?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" class="boton-maps">
+      <p><strong>El Gallo De La Suerte</strong></p>
+      <p><strong>Dirección:</strong> C. Curro Malena, 3, 41740 Lebrija, Sevilla</p>
+      <a href="https://google.com" target="_blank" class="btn-maps">
         Cómo llegar con Google Maps
       </a>
     </div>
+
+    <p class="estado-actualizacion" id="ultima-actualizacion">Sincronizando con administracionloteria.com...</p>
   </div>
 
   <script>
-    async function cargarBotes() {
-      const contenedor = document.getElementById('contenedor-botes');
-      const targetUrl = encodeURIComponent('https://administracionloteria.com');
-      const proxyUrl = `https://allorigins.win{targetUrl}`;
-
-      const juegos = [
-        { 
-          nombre: 'Euromillones', 
-          dias: 'Días de sorteo: Martes y Viernes', 
-          clase: 'euromillones', 
-          patron: /Euromillones[\s\S]{0,120}?Bote actual\s*([^\n]+)/i,
-          respaldo: '59 millones'
-        },
-        { 
-          nombre: 'La Primitiva', 
-          dias: 'Días de sorteo: Lunes, Jueves y Sábado', 
-          clase: 'primitiva', 
-          patron: /La Primitiva[\s\S]{0,120}?Bote actual\s*([^\n]+)/i,
-          respaldo: '4,9 millones'
-        },
-        { 
-          nombre: 'Bonoloto', 
-          dias: 'Días de sorteo: De Lunes a Domingo', 
-          clase: 'bonoloto', 
-          patron: /Bonoloto[\s\S]{0,120}?Bote actual\s*([^\n]+)/i,
-          respaldo: '600.000 €'
-        },
-        { 
-          nombre: 'El Gordo de la Primitiva', 
-          dias: 'Día de sorteo: Domingos', 
-          clase: 'gordo', 
-          patron: /El Gordo de la Primitiva[\s\S]{0,120}?Bote actual\s*([^\n]+)/i,
-          respaldo: '23,6 millones'
-        },
-        { 
-          nombre: 'La Quiniela', 
-          dias: 'Días de sorteo: Fines de semana (según jornada)', 
-          clase: 'quiniela', 
-          patron: /La Quiniela[\s\S]{0,120}?Bote actual\s*([^\n]+)/i,
-          respaldo: '1,1 millones'
-        },
-        { 
-          nombre: 'Eurodreams', 
-          dias: 'Días de sorteo: Lunes y Jueves', 
-          clase: 'eurodreams', 
-          patron: /Eurodreams[\s\S]{0,120}?Bote actual\s*([^\n]+)/i,
-          respaldo: '50.000 €'
-        }
-      ];
-
-      let textoCompleto = '';
-      try {
-        const respuesta = await fetch(proxyUrl);
-        if (respuesta.ok) {
-          const datos = await respuesta.json();
-          const parser = new DOMParser();
-          const doc = parser.parseFromString(datos.contents, 'text/html');
-          textoCompleto = doc.body.innerText;
-        }
-      } catch (e) {
-        // Si falla la red, usará los valores de respaldo automáticamente
-      }
-
-      let html = '';
-      juegos.forEach(j => {
-        let importe = j.respaldo;
-        if (textoCompleto) {
-          const matchBote = textoCompleto.match(j.patron);
-          if (matchBote && matchBote) {
-            importe = matchBote.trim();
-          }
-        }
-
-        html += `
-          <div class="tarjeta-bote ${j.clase}">
-            <div class="juego-info">
-              <p class="nombre">${j.nombre}</p>
-              <p class="dias">${j.dias}</p>
-            </div>
-            <div class="bote-bloque">
-              <span class="bote-etiqueta">Último bote</span>
-              <span class="bote-importe">${importe}</span>
-            </div>
-          </div>
-        `;
-      });
-
-      contenedor.innerHTML = html;
+    function extraerImporte(texto, juego) {
+      var idx = texto.toLowerCase().indexOf(juego.toLowerCase());
+      if (idx === -1) return null;
+      var trozo = texto.slice(idx, idx + 160);
+      var match = trozo.match(/(\d+(?:[.,]\d+)?\s*(?:millones|M€|€))/i);
+      if (!match) return null;
+      return match.at(1).replace(/M€/i, ' millones').trim();
     }
 
-    cargarBotes();
+    window.procesarRespuestaLoterias = function(respuesta) {
+      if (!respuesta || !respuesta.contents) return;
+      var doc = new DOMParser().parseFromString(respuesta.contents, 'text/html');
+      var texto = (doc.body.textContent || '').replace(/\s+/g, ' ');
+
+      var bEuro = extraerImporte(texto, 'Euromillones');
+      var bPrim = extraerImporte(texto, 'La Primitiva');
+      var bBono = extraerImporte(texto, 'Bonoloto');
+      var bGord = extraerImporte(texto, 'El Gordo');
+      var bQuin = extraerImporte(texto, 'La Quiniela');
+      var bDrea = extraerImporte(texto, 'Eurodreams');
+
+      if (bEuro) document.getElementById('bote-euromillones').textContent = bEuro;
+      if (bPrim) document.getElementById('bote-primitiva').textContent = bPrim;
+      if (bBono) document.getElementById('bote-bonoloto').textContent = bBono;
+      if (bGord) document.getElementById('bote-gordo').textContent = bGord;
+      if (bQuin) document.getElementById('bote-quiniela').textContent = bQuin;
+      if (bDrea) document.getElementById('bote-eurodreams').textContent = bDrea;
+
+      var ahora = new Date();
+      document.getElementById('ultima-actualizacion').textContent =
+        'Actualizado: ' + ahora.toLocaleDateString('es-ES') + ' ' +
+        ahora.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+    };
+
+    function actualizarDesdeWeb() {
+      var anterior = document.getElementById('script-jsonp-botes');
+      if (anterior) anterior.remove();
+
+      var script = document.createElement('script');
+      script.id = 'script-jsonp-botes';
+      script.src = 'https://allorigins.win' +
+        encodeURIComponent('https://administracionloteria.com') +
+        '&callback=procesarRespuestaLoterias';
+      document.body.appendChild(script);
+    }
+
+    actualizarDesdeWeb();
+    setInterval(actualizarDesdeWeb, 1800000);
   </script>
 
 </body>
