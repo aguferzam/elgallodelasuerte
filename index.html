@@ -127,11 +127,6 @@
     .btn-maps:hover {
       background-color: #b00e24;
     }
-    .estado-actualizacion {
-      margin-top: 12px;
-      font-size: 0.75rem;
-      color: #999;
-    }
   </style>
 </head>
 <body>
@@ -149,7 +144,7 @@
         </div>
         <div class="info-bote">
           <span class="etiqueta-bote">PRÓXIMO BOTE</span>
-          <span class="importe-bote texto-euromillones" id="bote-euromillones">59 millones</span>
+          <span class="importe-bote texto-euromillones" id="bote-euromillones">68 millones</span>
         </div>
       </div>
 
@@ -160,7 +155,7 @@
         </div>
         <div class="info-bote">
           <span class="etiqueta-bote">PRÓXIMO BOTE</span>
-          <span class="importe-bote texto-primitiva" id="bote-primitiva">4,9 millones</span>
+          <span class="importe-bote texto-primitiva" id="bote-primitiva">6,2 millones</span>
         </div>
       </div>
 
@@ -171,7 +166,7 @@
         </div>
         <div class="info-bote">
           <span class="etiqueta-bote">PRÓXIMO BOTE</span>
-          <span class="importe-bote texto-bonoloto" id="bote-bonoloto">600.000 €</span>
+          <span class="importe-bote texto-bonoloto" id="bote-bonoloto">Sin bote</span>
         </div>
       </div>
 
@@ -193,7 +188,7 @@
         </div>
         <div class="info-bote">
           <span class="etiqueta-bote">PRÓXIMO BOTE</span>
-          <span class="importe-bote texto-quiniela" id="bote-quiniela">1,1 millones</span>
+          <span class="importe-bote texto-quiniela" id="bote-quiniela">Sin bote</span>
         </div>
       </div>
 
@@ -217,60 +212,7 @@
         Cómo llegar con Google Maps
       </a>
     </div>
-
-    <p class="estado-actualizacion" id="ultima-actualizacion">Sincronizando con administracionloteria.com...</p>
   </div>
-
-  <script>
-    function extraerImporte(texto, juego) {
-      var idx = texto.toLowerCase().indexOf(juego.toLowerCase());
-      if (idx === -1) return null;
-      var trozo = texto.slice(idx, idx + 160);
-      var match = trozo.match(/(\d+(?:[.,]\d+)?\s*(?:millones|M€|€))/i);
-      if (!match) return null;
-      return match.at(1).replace(/M€/i, ' millones').trim();
-    }
-
-    window.procesarRespuestaLoterias = function(respuesta) {
-      if (!respuesta || !respuesta.contents) return;
-      var doc = new DOMParser().parseFromString(respuesta.contents, 'text/html');
-      var texto = (doc.body.textContent || '').replace(/\s+/g, ' ');
-
-      var bEuro = extraerImporte(texto, 'Euromillones');
-      var bPrim = extraerImporte(texto, 'La Primitiva');
-      var bBono = extraerImporte(texto, 'Bonoloto');
-      var bGord = extraerImporte(texto, 'El Gordo');
-      var bQuin = extraerImporte(texto, 'La Quiniela');
-      var bDrea = extraerImporte(texto, 'Eurodreams');
-
-      if (bEuro) document.getElementById('bote-euromillones').textContent = bEuro;
-      if (bPrim) document.getElementById('bote-primitiva').textContent = bPrim;
-      if (bBono) document.getElementById('bote-bonoloto').textContent = bBono;
-      if (bGord) document.getElementById('bote-gordo').textContent = bGord;
-      if (bQuin) document.getElementById('bote-quiniela').textContent = bQuin;
-      if (bDrea) document.getElementById('bote-eurodreams').textContent = bDrea;
-
-      var ahora = new Date();
-      document.getElementById('ultima-actualizacion').textContent =
-        'Actualizado: ' + ahora.toLocaleDateString('es-ES') + ' ' +
-        ahora.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
-    };
-
-    function actualizarDesdeWeb() {
-      var anterior = document.getElementById('script-jsonp-botes');
-      if (anterior) anterior.remove();
-
-      var script = document.createElement('script');
-      script.id = 'script-jsonp-botes';
-      script.src = 'https://allorigins.win' +
-        encodeURIComponent('https://administracionloteria.com') +
-        '&callback=procesarRespuestaLoterias';
-      document.body.appendChild(script);
-    }
-
-    actualizarDesdeWeb();
-    setInterval(actualizarDesdeWeb, 1800000);
-  </script>
 
 </body>
 </html>
